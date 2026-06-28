@@ -1,26 +1,122 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: #0d0d0d;
+  --foreground: #00ff41; /* Neon green */
+  --accent: #008f11;
+  --accent-light: #00ff41;
+  --card-bg: #1a1a1a;
+  --card-border: #333333;
+  --error: #ff3333;
+  --font-mono: 'Courier New', Courier, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #00ff41;
   }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: var(--font-mono);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom hacker theme utilities */
+.hacker-box {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.1);
+  transition: all 0.3s ease;
+}
+
+.hacker-box:hover {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+}
+
+.hacker-text {
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+}
+
+.glitch {
+  position: relative;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 red;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 blue;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% {
+    clip: rect(10px, 9999px, 44px, 0);
+  }
+  20% {
+    clip: rect(80px, 9999px, 89px, 0);
+  }
+  40% {
+    clip: rect(32px, 9999px, 52px, 0);
+  }
+  60% {
+    clip: rect(98px, 9999px, 12px, 0);
+  }
+  80% {
+    clip: rect(51px, 9999px, 20px, 0);
+  }
+  100% {
+    clip: rect(2px, 9999px, 60px, 0);
+  }
+}
+
+/* Flashcard Flip Animation */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
 }
